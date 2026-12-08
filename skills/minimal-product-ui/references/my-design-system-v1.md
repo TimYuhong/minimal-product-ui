@@ -25,9 +25,10 @@
 | --- | --- | --- | --- |
 | Surface | `--ds-surface-page` / `--ds-surface-card` | `#fafafa` / `#ffffff` | 页面画布浅灰底 / 卡片与工具栏纯白底 |
 | Surface | `--ds-surface-soft` / `--ds-surface-pill` | `#f8f9fa` / `#f4f4f5` | 内嵌行与预览画布 / 徽章与进度轨道 |
-| Surface | `--ds-surface-hover` / `--ds-surface-row-hover` | `#f4f4f5` / `#f8f9fa` | 按钮悬停底 / 列表行悬停底 |
-| Text | `--ds-text-primary` / `--ds-text-muted` / `--ds-text-subtle` | `#18181b` / `#68686f` / `#52525b` | 主文字与主按钮 / 副标题与坐标轴 / 图标与菜单标记 |
-| Border | `--ds-border-default` / `--ds-border-hover` / `--ds-border-checkbox` | `#e5e7eb` / `#d4d4d8` / `#a1a1aa` | 1px 卡片细边与网格线 / 悬停边 / 未选复选框描边 |
+| Surface | `--ds-surface-hover` / `--ds-surface-row-hover` / `--ds-surface-option-active` | `#f4f4f5` / `#f8f9fa` / `#ebebec` | 按钮悬停底 / 列表行悬停底 / 下拉与命令面板活跃选项底 |
+| Text | `--ds-text-primary` / `--ds-text-muted` / `--ds-text-subtle` / `--ds-text-placeholder` | `#18181b` / `#68686f` / `#52525b` / `#71717a` | 主文字与主按钮 / 副标题与坐标轴 / 图标与菜单标记 / 输入占位符 |
+| Icon | `--ds-icon-muted` | `#9ca3a2` | 弱化搜索与辅助图标 |
+| Border | `--ds-border-default` / `--ds-border-hover` / `--ds-border-checkbox` / `--ds-border-focus` | `#e5e7eb` / `#d4d4d8` / `#a1a1aa` / `#0485f7` | 1px 卡片细边与网格线 / 悬停边 / 未选复选框描边 / 输入与选择器焦点描边 |
 | Accent | `--ds-accent-coral` (`-soft`) | `#f26b3a` (`#fff1ed`) | 珊瑚橙强调与软底 |
 | Accent | `--ds-accent-teal` (`-soft`) | `#2ca59d` (`#e8f7f5`) | 青绿强调与软底 |
 | Accent | `--ds-accent-blue` (`-soft`) | `#285d76` (`#edf2f7`) | 深青蓝强调与软底 |
@@ -39,19 +40,20 @@
 
 - **字阶（已有事实）**：`10px`（环心）/ `11px`（徽章与坐标轴）/ `12px`（副标题与按钮）/ `13px`（菜单项）/ `14px`（正文，行高 `1.5`）/ `15px`（增长值）/ `16px`（卡片标题，行高 `1.35`）/ `clamp(18px, 1.5vw, 21px)`（KPI 主数值，700）/ `clamp(28px, 2.5vw, 34px)`（大数字，700）。
 - **间距（4px 基准节奏）**：核心序列 `4 / 8 / 12 / 16 / 20 / 24 / 28px`（`--ds-space-1..7`），大留白扩展 `32 / 40 / 48px`。桌面卡片内距 `20px`，栅格间距 `16px`，桌面容器最大宽 `1280px`（左右内距 `28px`，有效内容宽 `1224px`）。
-- **圆角与阴影**：外卡 `12px`、内嵌行/浮层 `10px`、按钮/图标盒/输入框 `8px`、菜单项 `6px`、复选框 `4px`、徽章 `999px`。静态外卡保持 `1px solid #e5e7eb` 与**无阴影**，悬停时才叠柔和投影并强化边框。
+- **圆角与阴影**：浮层/命令面板 `20px`（`--ds-radius-popover`）、外卡 `12px`、内嵌行 `10px`、按钮/图标盒/输入框 `8px`、菜单项 `6px`、复选框 `4px`、徽章 `999px`。静态外卡保持 `1px solid #e5e7eb` 与**无阴影**，悬停时才叠柔和投影并强化边框。
 - **Z-Index 层级**：`base: 0` / `sticky: 30` / `dropdown: 50` / `modal: 60` / `toast: 100`。
 - **响应式断点**：`≥1051px` 桌面多列、`≤1050px` 平板收紧内距至 `16px`、`≤800px` 详情区转单列、`≤560px` 移动端内距与间距收紧至 `12px`；页头须在 `390px` 窄屏下零横向溢出。
 
 ## 4. 已验收组件栈与解耦原则
 
 - **基础与动效栈**：Tailwind CSS v4 + Shadcn UI（20 项）+ Magic UI（8 项）+ Motion（`motion/react`）+ Lucide（18px / stroke `1.7`）+ Iconify（按需扩展）+ ECharts（SVG）。
-- **7 个可跨项目复用的解耦组合组件（`src/design-system/patterns/`）**：
+- **8 个可跨项目复用的解耦组合组件（`src/design-system/patterns/`）**：
   - `StatKpiCard`（KPI 摘要卡；可点击态必须渲染原生 `<button>` 保证键盘可达）
   - `SectionCardHeading`（标题 + 副标题 + 可选徽章 + 三点操作菜单）
   - `MetricListRow`（紧凑 `44px` / 舒适 `52px` 列表行，右对齐 `tabular-nums`）
   - `NotificationPopover`（未读/已读切换；已读态只柔化字重与状态点透明度，禁用整行 `opacity-60` 发灰）
-  - `GlobalCommandSearch`（`Ctrl/Cmd + K` 全局命令面板）
+  - `CommandCombobox`（搜索与命令组合框，替代旧版全局弹窗搜索）
+  - `SearchableSelect`（可搜索下拉选择器，支持键盘导航与 `--ds-border-focus` 焦点描边）
   - `CursorFeedbackToast`（指针上方 `14px` 锚定轻提示）
   - `EChartCard`（标准化 ECharts SVG 图表容器）
 - **零业务文案红线**：通用组合组件内严禁硬编码任何具体案例的业务文案或演示指标，演示数据统一放独立 `fixtures/` 目录并由校验脚本拦截。

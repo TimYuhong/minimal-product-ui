@@ -1,4 +1,4 @@
 interface:
-  display_name: "产品 UI 设计工作流"
-  short_description: "React UI 工作流：适应产品设计语言，主动选用成熟组件并审查实际页面质量"
-  default_prompt: "使用 $minimal-product-ui，检查当前 React/Next.js 项目的界面问题与设计语言，主动评估现有和上游组件，改善层次与交互并验证实际页面质量，保留功能契约和修改范围。"
+  display_name: "个人通用 UI 设计系统工作流"
+  short_description: "React UI 工作流：内置个人通用设计系统 V1.0，支持组件选型与真机视觉验收"
+  default_prompt: "使用 $minimal-product-ui，按截图复现 > 项目规范 > 个人通用设计系统 V1.0 的优先级设计与优化当前 React/Next.js 界面，复用成熟与解耦组件并完成真实页面验收。"
